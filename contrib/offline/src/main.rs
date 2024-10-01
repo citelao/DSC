@@ -1,17 +1,7 @@
-use clap::{Parser, Subcommand};
-
-#[derive(Subcommand)]
-enum Commands {
-
-    #[command(about = "Modify or ensure a registry key")]
-    Registry,
-
-    File,
-    Dism,
-}
+use clap::{Args, Parser, Subcommand};
 
 #[derive(Parser)]
-struct Args {
+struct Cli {
     #[clap(subcommand)]
     command: Commands,
 
@@ -19,13 +9,34 @@ struct Args {
     verbose: bool,
 }
 
+#[derive(Subcommand)]
+enum Commands {
+
+    #[command(about = "Modify or ensure a registry key")]
+    Registry(RegistryArgs),
+
+    File,
+    Dism,
+}
+
+#[derive(Args)]
+struct RegistryArgs
+{
+    #[clap(short, long)]
+    key: String,
+
+    #[clap(short, long)]
+    value: String
+}
+
+
 fn main() {
-    let args = Args::parse();
+    let args = Cli::parse();
 
     println!("Hello, world! Verbose: {}", args.verbose);
 
     match &args.command {
-        Commands::Registry => {
+        Commands::Registry(regArgs) => {
             println!("Registry command");
         }
         Commands::File => {
