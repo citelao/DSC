@@ -29,6 +29,11 @@ struct RegistryArgs
     value: String
 }
 
+// Execution modes:
+//
+// 1. Local - reg add "HKEY_CURRENT_USER\Software\Policies\Microsoft\Windows\WindowsUpdate\AU" /v NoAutoUpdate /t REG_DWORD /d 1 /f
+// 2. Remote - ssh -t user@host "reg add \"HKEY_CURRENT_USER\Software\Policies\Microsoft\Windows\WindowsUpdate\AU\" /v NoAutoUpdate /t REG_DWORD /d 1 /f"
+// 3. Offline - On mounted reg: reg add "$mountedHKCUPath\Software\Policies\Microsoft\Windows\WindowsUpdate\AU" /v NoAutoUpdate /t REG_DWORD /d 1 /f
 
 fn main() {
     let args = Cli::parse();
